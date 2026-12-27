@@ -21,6 +21,7 @@ Siapa mengerjakan apa di repo Rimbun, yang terbaru di atas. Setiap perubahan dic
 | 9 | 24 Des 2026 | Mengganti huruf judul | Climate Crisis diganti karena kurang terbaca. Setelah mencoba Dela Gothic One, dipilih Chango. Teks di Beranda juga dibuat lebih besar dan tebal |
 | 10 | 24 Des 2026 | Membersihkan file | Formulir peninjauan yang masih kosong dihapus. Notebook membuatnya lagi setiap kali dijalankan |
 | 11 | 26 Des 2026 | Menampilkan skor di daftar hasil | Tiap hasil menampilkan skor kemiripan, skor BM25, atau skor RRF, termasuk untuk kueri bebas. 300 skor di layar sama dengan `results/top10.csv` |
+| 12 | 27 Des 2026 | Memperbaiki gulir halaman di Streamlit | Halaman Hasil, Bandingkan, Evaluasi, dan Cara kerja bisa digulir lagi di HP dan laptop. Penyebabnya, Streamlit memasang halaman ini di dalam iframe yang gulirnya dimatikan. Diuji di Chromium dan di WebKit, mesin yang dipakai Safari |
 
 ### Yang berubah
 
@@ -61,8 +62,9 @@ Siapa mengerjakan apa di repo Rimbun, yang terbaru di atas. Setiap perubahan dic
 | 21 | `74c6cde` | Catat pilihan huruf Chango | `CATATAN_PERUBAHAN.md` |
 | 22 | `4e746a5` | Hapus formulir peninjauan yang kosong | `results/review_template.csv`, `README.md` |
 | 23 | `7f34b6b` | Tampilkan skor di daftar hasil | `web/app.js`, `web/style.css`, `deploy/streamlit_app.py`, `tests/test_web.py`, `docs/hasil.jpg` |
+| 24 | `b7d5f29` | Perbaiki gulir halaman di Streamlit | `web/style.css`, `web/app.js`, `tests/test_web.py` |
 
-Nomor 1 sampai 16 masuk lewat PR #3, nomor 18 sampai 21 lewat PR #4, nomor 22 lewat PR #5, dan nomor 23 lewat PR #6. Commit terakhir hanya memperbarui catatan ini.
+Nomor 1 sampai 16 masuk lewat PR #3, nomor 18 sampai 21 lewat PR #4, nomor 22 lewat PR #5, nomor 23 lewat PR #6, dan nomor 24 lewat PR #8. Commit terakhir hanya memperbarui catatan ini.
 
 ### Yang tidak diubah
 
