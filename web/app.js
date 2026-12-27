@@ -27,6 +27,9 @@
 
   const tenang = matchMedia('(prefers-reduced-motion: reduce)');
   const sempit = matchMedia('(max-width: 860px)'); // sama dengan batas HP di style.css
+  // Di Streamlit yang digulir adalah body, bukan jendela. Alasannya ada di style.css.
+  const diStreamlit = document.documentElement.classList.contains('di-streamlit');
+  const penggulir = diStreamlit ? document.body : document.documentElement;
   const keadaan = { halaman: '', kueri: '', metode: 'Semantic', jumlah: 5 };
 
   let peta = null; // isi peta.json
@@ -152,7 +155,7 @@
 
   function tataHutan(animasi) {
     if (!adaHutan()) return;
-    const W = document.documentElement.clientWidth;
+    const W = penggulir.clientWidth;
     const H = innerHeight;
     if (keadaan.halaman === 'beranda') {
       const b = $('#rumpang').getBoundingClientRect();
@@ -164,7 +167,7 @@
       if (rumpang.h > H) Object.assign(rumpang, { y: -40, h: H + 80, sudut: 8 });
       hutan.pindah({ mode: 'penuh', rumpang }, animasi);
     } else if (sempit.matches) { // di atas daftar hasil
-      const batas = $('.hasil-isi').getBoundingClientRect().top + scrollY;
+      const batas = $('.hasil-isi').getBoundingClientRect().top + penggulir.scrollTop;
       hutan.pindah({ mode: 'pulau', x: 14, y: 68, w: W - 28, h: batas - 80 }, animasi);
     } else {
       hutan.pindah({ mode: 'pulau', x: W * 0.6 + 10, y: 86, w: W * 0.4 - 40, h: H - 170 }, animasi);
@@ -234,7 +237,7 @@
 
   /** Memilih sisi pohon yang paling sedikit menutupi pohon berbunga dan kolom cari. */
   function letakKartu(p, id, lebar, tinggi) {
-    const W = document.documentElement.clientWidth;
+    const W = penggulir.clientWidth;
     const H = innerHeight;
     const r = p.r * 1.4;
     const jarak = 14;
@@ -291,7 +294,19 @@
   });
 
   // Di HP kartu menutupi daftar, jadi ditutup begitu halaman digulir.
-  addEventListener('scroll', () => { if (sempit.matches && terpilih) pilih(null); }, { passive: true });
+  (diStreamlit ? penggulir : window).addEventListener('scroll', () => { if (sempit.matches && terpilih) pilih(null); }, { passive: true });
+
+  // Kartunya position: fixed, jadi usapan di atasnya tidak sampai ke body. Diteruskan sendiri.
+  if (diStreamlit) {
+    let sentuh = 0;
+    kartu.addEventListener('touchstart', (e) => { sentuh = e.touches[0].clientY; }, { passive: true });
+    kartu.addEventListener('touchmove', (e) => {
+      const geser = sentuh - e.touches[0].clientY;
+      if (Math.abs(geser) < 10) return; // jari yang bergetar saat mengetuk tautan
+      sentuh = e.touches[0].clientY;
+      penggulir.scrollBy(0, geser);
+    }, { passive: true });
+  }
 
   /* ---------- hutan dengan keyboard ---------- */
 
@@ -664,7 +679,7 @@
       bukaSaran(true, penjawab.arsipDulu);
     }
     if (pindah && !pertama) {
-      scrollTo(0, 0);
+      penggulir.scrollTo(0, 0);
       const judul = $(`[data-bagian="${tujuan.halaman}"] h1[tabindex]`);
       if (judul) judul.focus({ preventScroll: true });
     }

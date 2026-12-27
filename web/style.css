@@ -661,6 +661,12 @@ a.baris-judul:hover { text-decoration: underline; text-decoration-thickness: 2px
   .hitung { grid-template-columns: 1fr auto auto; gap: 8px 14px; font-size: 16px; }
 }
 
+/* Streamlit memasang komponen di iframe dengan scrolling="no", jadi jendelanya tidak bisa digulir.
+   Yang digulir di sana adalah body. Pasangannya penggulir di app.js. */
+
+.di-streamlit { height: 100%; overflow: hidden; }
+.di-streamlit body { height: 100%; overflow-x: hidden; overflow-y: auto; }
+
 /* Di Streamlit Cloud, pojok kanan bawah layar dipakai tombol Streamlit setinggi 44 px. */
 
 @media (max-width: 499px) {
