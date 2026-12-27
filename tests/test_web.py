@@ -91,6 +91,13 @@ class WebTest(unittest.TestCase):
     def test_jembatan_streamlit_dimuat_lebih_dulu(self):
         self.assertLess(self.html.index('streamlit.js'), self.html.index('app.js'))
 
+    def test_bisa_digulir_di_streamlit(self):
+        """Streamlit memasang iframe dengan scrolling="no", jadi yang digulir harus body, bukan jendelanya."""
+        for aturan in ('.di-streamlit { height: 100%; overflow: hidden; }', '.di-streamlit body { position: relative; height: 100%; overflow: hidden auto; }'):
+            self.assertTrue(aturan in self.css, aturan)
+        for nama, isi in self.js.items():
+            self.assertIsNone(re.search(r'\bscrollY\b|(?<![.\w])scrollTo\(', isi), nama)
+
     def test_server_menyajikan_web(self):
         with HTTPServer(('127.0.0.1', 0), Handler) as http:
             worker = threading.Thread(target=http.serve_forever, daemon=True)

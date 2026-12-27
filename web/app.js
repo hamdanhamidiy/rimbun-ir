@@ -27,6 +27,8 @@
 
   const tenang = matchMedia('(prefers-reduced-motion: reduce)');
   const sempit = matchMedia('(max-width: 860px)'); // sama dengan batas HP di style.css
+  // Yang digulir. Di Streamlit jendelanya tidak bisa digulir, lihat .di-streamlit di style.css.
+  const gulungan = document.documentElement.classList.contains('di-streamlit') ? document.body : document.scrollingElement;
   const keadaan = { halaman: '', kueri: '', metode: 'Semantic', jumlah: 5 };
 
   let peta = null; // isi peta.json
@@ -164,7 +166,7 @@
       if (rumpang.h > H) Object.assign(rumpang, { y: -40, h: H + 80, sudut: 8 });
       hutan.pindah({ mode: 'penuh', rumpang }, animasi);
     } else if (sempit.matches) { // di atas daftar hasil
-      const batas = $('.hasil-isi').getBoundingClientRect().top + scrollY;
+      const batas = $('.hasil-isi').getBoundingClientRect().top + gulungan.scrollTop;
       hutan.pindah({ mode: 'pulau', x: 14, y: 68, w: W - 28, h: batas - 80 }, animasi);
     } else {
       hutan.pindah({ mode: 'pulau', x: W * 0.6 + 10, y: 86, w: W * 0.4 - 40, h: H - 170 }, animasi);
@@ -291,7 +293,22 @@
   });
 
   // Di HP kartu menutupi daftar, jadi ditutup begitu halaman digulir.
-  addEventListener('scroll', () => { if (sempit.matches && terpilih) pilih(null); }, { passive: true });
+  addEventListener('scroll', () => { if (sempit.matches && terpilih) pilih(null); }, { passive: true, capture: true });
+
+  // Di Streamlit, geseran jari di atas kartu tidak sampai ke body, jadi diteruskan dari sini.
+  if (gulungan === document.body) {
+    let titik = 0; // letak jari di halaman, bukan di layar
+    let geser = false;
+    kartu.addEventListener('touchstart', (e) => {
+      titik = gulungan.scrollTop + e.touches[0].clientY;
+      geser = false;
+    }, { passive: true });
+    kartu.addEventListener('touchmove', (e) => {
+      const tujuan = titik - e.touches[0].clientY;
+      geser ||= Math.abs(tujuan - gulungan.scrollTop) > 10; // di bawah itu masih dianggap ketukan
+      if (geser) gulungan.scrollTop = tujuan;
+    }, { passive: true });
+  }
 
   /* ---------- hutan dengan keyboard ---------- */
 
@@ -664,7 +681,7 @@
       bukaSaran(true, penjawab.arsipDulu);
     }
     if (pindah && !pertama) {
-      scrollTo(0, 0);
+      gulungan.scrollTop = 0;
       const judul = $(`[data-bagian="${tujuan.halaman}"] h1[tabindex]`);
       if (judul) judul.focus({ preventScroll: true });
     }
