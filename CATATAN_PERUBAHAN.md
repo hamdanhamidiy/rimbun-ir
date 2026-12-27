@@ -2,6 +2,12 @@
 
 Siapa mengerjakan apa di repo Rimbun, yang terbaru di atas. Setiap perubahan dicatat di sini beserta kode commit-nya.
 
+## Perbaikan gulir di Streamlit (Ahmad Hamdan Hamidiy)
+
+| Tanggal | Perubahan | Kode |
+| --- | --- | --- |
+| 27 Des 2026 | Halaman Hasil, Bandingkan, Evaluasi, dan Cara kerja bisa digulir lagi di Streamlit. Iframe Streamlit memakai `scrolling="no"`, jadi sekarang `body` yang digulir | `08e1fc6` |
+
 ## Rombak tampilan web (Asfa Ahmad)
 
 24 Desember 2026, di branch `tampilan-hutan`. Semua bagian sudah dipasang dan sudah online di [rimbun.streamlit.app](https://rimbun.streamlit.app), dan sudah digabung ke `main` lewat PR #3.
